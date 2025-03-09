@@ -10,6 +10,7 @@
     </h:head>
     <h:body>
         <h:form id="form" > 
+            <h:messages showDetail="true" showSummary="true"/>
             <p:panel header="Combos Aninhados com JSF2 e JPA" >
                 <h:panelGrid columns="3" >
                     <h:outputLabel value="Provincia: *" />
@@ -26,9 +27,11 @@
                         <f:selectItems value="#{municipioBean.municipios}" var="c" itemValue="#{m}" itemLabel="#{m.nomeMunicipio}" />
                     </h:selectOneMenu>
                     <p:message for="municipio" />
+                    
+                
                 </h:panelGrid>
           
-               
+             
             </p:panel>
         </h:form>
     </h:body>

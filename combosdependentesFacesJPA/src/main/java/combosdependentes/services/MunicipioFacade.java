@@ -8,6 +8,7 @@ package combosdependentes.services;
 import combosdependentes.entidades.Municipio;
 import combosdependentes.entidades.Provincia;
 import jakarta.ejb.Stateless;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
@@ -15,11 +16,8 @@ import java.util.List;
 
 
 
-/**
- *
- * @author desenvolvimento
- */
-@Stateless
+//@Stateless
+@ApplicationScoped
 public class MunicipioFacade extends AbstractFacade<Municipio> {
 
     @PersistenceContext(unitName = "appgeografiaPU")

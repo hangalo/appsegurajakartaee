@@ -11,9 +11,11 @@ import combosdependentes.entidades.Municipio;
 import combosdependentes.entidades.Provincia;
 import combosdependentes.services.MunicipioFacade;
 import combosdependentes.services.ProvinciaFacade;
+import jakarta.annotation.PostConstruct;
 import jakarta.ejb.EJB;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.event.AjaxBehaviorEvent;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,9 +25,12 @@ import java.util.List;
 @Named(value = "municipioBean")
 @RequestScoped
 public class MunicipioBean {
-    @EJB
+  //  @EJB
+    @Inject
     private ProvinciaFacade provinciaFacade;
-    @EJB
+  //  @EJB
+    
+    @Inject
     private MunicipioFacade municipioFacade;
 
     private Municipio municipio;
@@ -33,17 +38,16 @@ public class MunicipioBean {
     private List<Municipio> municipios;
     private List<Provincia> provincias;
     
+ 
+   @PostConstruct
+   public void init(){
+     provincias= provinciaFacade.findAll();
+   
+   }
     
-    /**
-     * Creates a new instance of MunicipioBean
-     */
-    public MunicipioBean() {
-        municipio= new Municipio();
-        provincia= new Provincia();
-        municipios= new ArrayList<>();
-        provincias= new ArrayList<>();
-    }
 
+    
+    
     public Municipio getMunicipio() {
         return municipio;
     }
@@ -68,29 +72,22 @@ public class MunicipioBean {
         this.municipios = municipios;
     }
 
-    /**
-     *  Carregar a lista de provincias
-     * @return 
-     */
+  
     public List<Provincia> getProvincias() {
-        provincias= provinciaFacade.findAll();
-        return provincias;
+              return provincias;
     }
 
+     public void setProvincias(List<Provincia> provincias) {
+        this.provincias = provincias;
+    }
     
-    /**
-     * 
-     * @param event - carrega os municipios da proncia seleccionada 
-     */
+    
     
     public void listaMunicipiosDaProvincia(AjaxBehaviorEvent event){
     municipios = municipioFacade.buscaMunicipiosPorProvincia(provincia);
     }
     
-    public void setProvincias(List<Provincia> provincias) {
-        this.provincias = provincias;
-    }
-    
+   
     
     
 }

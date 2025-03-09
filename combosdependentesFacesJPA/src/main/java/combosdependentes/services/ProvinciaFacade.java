@@ -8,6 +8,7 @@ package combosdependentes.services;
 
 import combosdependentes.entidades.Provincia;
 import jakarta.ejb.Stateless;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
@@ -16,7 +17,8 @@ import jakarta.persistence.PersistenceContext;
  *
  * @author desenvolvimento
  */
-@Stateless
+//@Stateless
+@ApplicationScoped
 public class ProvinciaFacade extends AbstractFacade<Provincia> {
     @PersistenceContext(unitName = "appgeografiaPU")
     private EntityManager em;
