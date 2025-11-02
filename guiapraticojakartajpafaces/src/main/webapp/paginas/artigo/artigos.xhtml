@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="#{linguaMBean.lingua}" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    
+
+
+        <body>
+
+            <ui:composition template="./../../WEB-INF/templates/template.xhtml">
+
+                <ui:define name="top">
+                    top
+                </ui:define>
+
+                <ui:define name="left">
+                    left
+                </ui:define>
+
+                <ui:define name="content">
+                    <h1> #{msg.saudacao}</h1>
+                    <h1> #{app['aplication.save']}</h1>
+                    <p:panel header="Lista de artigos" footer="Jakarta EE 11">
+                        <h:form>
+                            <h:messages id="msg" errorStyle="color: red" infoStyle="color: green"  />
+                            <p:dataTable id="listaartigos" value="#{artigoBean.artigos}" var="item" emptyMessage="Nenhum registo encontrado">
+                                <p:column headerText="N.º" width="20px;">
+                                    <h:outputText value="#{item.idArtigo}"/>
+                                </p:column>
+                                <p:column headerText="Nome" width="60px;">
+                                    <h:outputText value="#{item.nomeArtigo}"/>
+                                </p:column>
+
+                                <p:column headerText="Descrição" width="100px;">
+                                    <h:outputText value="#{item.descricaoArtigo}"/>
+                                </p:column>
+
+                                <p:column headerText="Preço" width="50px;">
+                                    <h:outputText value="#{item.precoArtigo}"/>
+                                </p:column>
+
+                                <p:column headerText="Sctok" width="50px;">
+                                    <h:outputText value="#{item.stockArtigo}"/>
+                                </p:column>
+
+                                <p:column headerText="Familia" width="50px;">
+                                    <h:outputText value="#{item.familiaArtigo.familiaArtigo}"/>
+                                </p:column>
+
+
+
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputLabel value="Operações"/>
+                                    </f:facet>
+
+                                    <p:commandButton value="Editar" action="/paginas/artigo/editar_artigo"   styleClass="ui-priority-primary">
+                                        <f:setPropertyActionListener target="#{artigoBean.artigo}" value="#{item}"/>
+                                    </p:commandButton>
+
+
+                                    <h:outputText value="/"/>
+                                    <p:commandButton update="listaartigos" value="Eliminar"    action="#{artigoBean.delete}">
+                                        <f:setPropertyActionListener target="#{artigoBean.artigo}" value="#{item}"/>
+                                    </p:commandButton>                              
+                                    <h:outputText value="/"/>
+                                    <p:commandButton value="Ver detalhes" action="/paginas/artigo/detalhes_artigo">
+                                        <f:setPropertyActionListener target="#{artigoBean.artigo}" value="#{item}"/>
+                                    </p:commandButton>
+                                </p:column>
+                            </p:dataTable>
+                        </h:form>
+
+                    </p:panel>
+
+
+
+
+                </ui:define>
+
+                <ui:define name="bottom">
+                    bottom
+                </ui:define>
+
+            </ui:composition>
+
+        </body>
+    
+</html>

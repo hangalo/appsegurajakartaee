@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<faces-config version="4.0"
+              xmlns="https://jakarta.ee/xml/ns/jakartaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_0.xsd">
+
+<application>
+        <locale-config>
+            <default-locale>pt_PT</default-locale>
+            <supported-locale>en_GB</supported-locale>
+            <supported-locale>fr_FR</supported-locale>
+             <supported-locale>pt_PT</supported-locale>
+        </locale-config>
+        <resource-bundle>
+            <base-name>ecommerce.i18n.messages</base-name>
+            <var>msg</var>
+        </resource-bundle>
+         <resource-bundle>
+            <base-name>ecommerce.i18n.application</base-name>
+            <var>app</var>
+        </resource-bundle>
+    </application>
+
+
+
+</faces-config>

@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+    <h:head>
+        <title>Iniciar Pedido</title>
+    </h:head>
+    <h:body>
+          <h1> #{msg.saudacao}</h1>
+                    <h1> #{app['aplication.save']}</h1>
+        <p:panel header="Cliente " footer=" =====================">
+            <h:panelGrid columns="2">
+                <h:outputLabel value="N.º Contribuinte:"/>
+            <h:outputText value="#{pedidoBean.pedido.cliente.idCliente}"/>
+               <h:outputLabel value="Nome:"/>
+            <h:outputText value="#{pedidoBean.pedido.cliente.nomeCliente}"/>
+               <h:outputLabel value="Sobrenome:"/>
+            <h:outputText value="#{pedidoBean.pedido.cliente.sobrenomeCliente}"/>
+            </h:panelGrid>
+        </p:panel>
+        
+        <p:panel header="Artigos disponiveis">
+            <h:form id="pesquisacursos">
+                <ui:repeat value="#{familiaArtigoBean.familiaArtigos}" var="familia" varStatus="metadata">
+                    <p:commandButton value="#{familia.familiaArtigo}" action="#{artigoBean.buscaArtigosPorFamilia(familia)}" style="margin: 6px;" update="artigosseleccionados:dtblartigosseleccionados"/>
+                </ui:repeat>
+            </h:form>
+
+            
+             
+            <h:form id="artigosseleccionados">
+                 <h3 style="color: #00AA66">N.º de Itens no carrinho #{carrinhoComprasBean.numeroItens()}</h3>
+              
+                <p:dataTable id="dtblartigosseleccionados" var="item" value="#{artigoBean.artigosPesquisados}" emptyMessage="Nenhum artigo encontrado" scrollable="true" scrollHeight="400" lazy="false">
+                    <p:column headerText="Quantidade">
+                        <h:outputText value="#{carrinhoComprasBean.getQuantidateArtigos(item)}"/>
+                    </p:column>
+
+                    <p:column headerText="Artigo">
+                        <h:outputText value="#{item.nomeArtigo}"/>
+                    </p:column>
+
+                    <p:column headerText="Preço">
+                        <h:outputText value="#{item.precoArtigo}"/>
+                    </p:column>
+                    <p:column headerText="Seleccionar artigo">
+                        <p:commandButton value="Adicionar ao carrinho" action="#{carrinhoComprasBean.addicionarArtigoAoCesto(item)}" update="artigosseleccionados"/>
+
+                    </p:column>
+                </p:dataTable>
+            </h:form>
+
+        </p:panel>
+
+        
+                    <h:form>
+
+                      
+                            <p:commandButton value="Ver Artigos solicitados" action="concluir_pedido?faces-redirect=true" style="font-size: 1em; font-weight: bold" ajax="false"/>
+                        
+                    </h:form>
+
+    </h:body>
+</html>

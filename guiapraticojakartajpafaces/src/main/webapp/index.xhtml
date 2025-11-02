@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html  xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+   
+
+        <h:head>
+            <title>Facelet Title</title>
+        </h:head>
+        <h:body>
+
+
+            <ui:composition template="./WEB-INF/templates/template.xhtml">
+
+                <ui:define name="top">
+                    top
+                </ui:define>
+
+                <ui:define name="left">
+                    <h:form>
+                        <h:panelGrid>
+                            Língua:
+                            <h:selectOneMenu value="#{linguaBean.lingua}" onchange="submit()" valueChangeListener="#{linguaMBean.mudarLingua}">
+                                <f:selectItems value="#{linguaBean.listaLinguas}"/>
+                            </h:selectOneMenu>
+                        </h:panelGrid>
+                        </h:form>
+
+                    
+                    
+
+                        <h1> #{msg.saudacao}</h1>
+                        <h1> #{app['aplication.save']}</h1>
+                        <h:link outcome="/paginas/artigo/artigos" value="Artigos"/>
+                        <br/>
+                        <h:link outcome="/paginas/artigo/novo_artigo" value="Novo"/>
+                        <br/> 
+                        <h:link outcome="/paginas/cliente/novo_cliente" value="Novo Cliente"/>
+                        <br/> 
+                        <h:link outcome="/paginas/pedido/iniciar_pedido" value="Novo Pedido"/>
+
+                        <br/> 
+                        <h:link outcome="/paginas/pedido/cliente_do_pedido" value="Cliente do Pedido"/>
+
+
+                        <br/> 
+                        <h:link outcome="ajax" value="AJAX"/>
+                </ui:define>
+
+                <ui:define name="content">
+                    content
+                </ui:define>
+
+                <ui:define name="bottom">
+                    bottom
+                </ui:define>
+
+            </ui:composition>
+
+
+        </h:body>
+    
+</html>

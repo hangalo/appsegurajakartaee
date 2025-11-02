@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+       
+        <h:form id="formProdutos" > 
+            
+                <h:panelGrid columns="3" >
+                    <h:outputLabel value="Categoria: *" />
+                    <h:selectOneMenu id="categoria" value="#{artigoBean.familiaArtigo}" converter="familiaArtigoConverter">
+                        <f:selectItem itemLabel="Selecione" />
+                        <f:selectItems value="#{familiaArtigoBean.itemFamiliaArtigos}" var="fm" itemValue="#{fm}" itemLabel="#{fm.familiaArtigo}" />
+                        <f:ajax render="artigo" event="change" listener="#{artigoBean.listaArtigosPorFamilia}" />
+                    </h:selectOneMenu>
+                    <h:messages for="categoria" />
+
+                    <h:outputLabel value="Artigos *" />
+                    <h:selectOneMenu id="artigo" value="#{artigoBean.artigo}" converter="artigoConverter">
+                        <f:selectItem itemLabel="Selecione" />
+                        <f:selectItems value="#{artigoBean.artigos}" var="a" itemValue="#{a}" itemLabel="#{a.nomeArtigo}" />
+                    </h:selectOneMenu>
+                    <p:messages for="produto" />
+                </h:panelGrid>
+          
+          
+        </h:form>
+
+
+        
+        
+    </h:body>
+</html>

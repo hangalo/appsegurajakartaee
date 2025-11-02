@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Facelet Title</title>
+        <style>
+            html {
+                background-color: #f8f9fa;
+            }
+            .container{
+                display: flex;
+                flex-direction: row;
+                justify-content:center;
+            }
+            .item{
+                background-color: #f8f9fa;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <f:view>
+            <div class="container">
+                <div class="item">
+                    <p:panel header="Detalhes do artigo" footer="Jakarta EE 11">
+                        <h:form>
+                            <h:panelGrid columns="2">
+                                <h:outputLabel value="Código:"/>
+                                <h:outputText value="#{artigoBean.artigo.idArtigo}"/>
+                                <h:outputLabel value="Nome:"/>
+                                <h:outputText value="#{artigoBean.artigo.nomeArtigo}"/>
+                                <h:outputLabel value="Descrição:"/>
+                                <h:outputText value="#{artigoBean.artigo.descricaoArtigo}"/>
+                                <h:outputLabel value="Familia:"/>
+                                <h:outputText value="#{artigoBean.artigo.familiaArtigo.familiaArtigo}"/>
+                                <h:outputLabel value="Preço:"/>
+                                <h:outputText value="#{artigoBean.artigo.precoArtigo}">
+                                    <f:convertNumber type="currency"/>
+                                </h:outputText>
+                                <h:outputLabel value="Stock:"/>
+                                <h:outputText value="#{artigoBean.artigo.stockArtigo}"/>
+                            </h:panelGrid>
+                        </h:form>
+                    </p:panel>
+
+                    <h:link value="Home" outcome="/index"/>
+                </div>
+
+            </div>
+
+        </f:view>
+    </h:body>
+</html>

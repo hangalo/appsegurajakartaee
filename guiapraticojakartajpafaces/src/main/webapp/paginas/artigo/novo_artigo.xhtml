@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Novo Artigo</title>
+        <style>
+            html {
+                background-color: #f8f9fa;
+            }
+            .container{
+                display: flex;
+                flex-direction: row;
+                justify-content:center;
+                margin-top: 20px;
+            }
+            .item{
+                background-color: #f8f9fa;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <f:view>
+              <h1> #{msg.saudacao}</h1>
+                    <h1> #{app['aplication.save']}</h1>
+            <div class="container">
+                <div class="item">
+                    <p:panel header="Novo artigo">
+                        <h:form id="novo">
+                            <h:messages id="msg" errorStyle="color: red" infoStyle="color: green"  />
+                            <h:panelGrid columns="3" cellpadding="5" style="margin: 0 auto;">
+
+                                <h:outputLabel value="Nome:" for="nome"/>
+                                <h:inputText id="nome" value="#{artigoBean.artigo.nomeArtigo}"/>
+                                <h:message for="nome" />
+                                <h:outputLabel value="Descrição:" for="descricao"/>
+                                <h:inputText id="descricao" value="#{artigoBean.artigo.descricaoArtigo}"/>
+                                <h:message for="descricao" />
+                                <h:outputLabel value="Preço:" for="preco"/>
+                                <h:inputText id="preco" value="#{artigoBean.artigo.precoArtigo}"/>
+                                <h:message for="preco" />
+                                <h:outputLabel value="Stock:" for="stock"/>
+                                <h:inputText id="stock" value="#{artigoBean.artigo.stockArtigo}"/>
+                                <h:message for="stock" />
+                                <h:outputLabel value="Família:" for="familia"/>
+                                <h:selectOneMenu id="familia" value="#{artigoBean.artigo.familiaArtigo}" converter="familiaArtigoConverter">
+                                    <f:selectItem itemLabel ="Seleccione uma opção" noSelectionOption="true" value="#{null}"/> 
+                                    <f:selectItems value="#{familiaArtigoBean.itemFamiliaArtigos}" />
+                                </h:selectOneMenu>
+                                <h:message for="familia" />
+                            </h:panelGrid>
+                            <p:commandButton value="Guardar" action="#{artigoBean.save}" update="msg"/>
+
+                        </h:form>
+                    </p:panel>
+                    <h:link value="Home" outcome="/index" styleClass="ui-priority-primary"/>
+                </div>
+
+            </div>
+        </f:view>
+
+
+
+    </h:body>
+</html>
+
+
