@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+       
+          <f:view>
+                <h1> #{msg.saudacao}</h1>
+                    <h1> #{app['aplication.save']}</h1>
+                    <center style="margin: 20px;">
+                        <h:form id="pesquisa">
+                            <p:inputText value="#{clienteBean.valorBuscaCliente}" size="90" placeholder="Escreva parte  nome ou sobrenome"/>
+                            <p:commandButton value="Pesquisar" action="#{clienteBean.pesquisaClienteParaPedido}" update=":frmClientes :tblClientes"/>
+                        </h:form>
+                    </center>
+
+                    <h:form id="frmClientes">
+                        <p:growl id="msg"/>
+                        <h:messages showDetail="true" showSummary="true" style="color: dodgerblue"/>
+                        <p:dataTable id="tblClientes" value="#{clienteBean.clientesPesquisados}" var="item" emptyMessage="Nenhum(a) cleinte encontrado(a)" rows="20"
+                                     paginator="true" paginatorPosition="bottom"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     currentPageReportTemplate="{startRecord}-{endRecord} of {totalRecords} records"
+                                     rowsPerPageTemplate="10,20,{ShowAll|'All'}" scrollable="true" scrollHeight="400">
+                            <p:column>
+                                <f:facet name="header">
+                                    <h:outputText value="N.º do(a) aluno(a)"/>
+                                </f:facet>
+                                <h:outputText value="#{item.idCliente}"/>
+                            </p:column>
+                            <p:column>
+                                <f:facet name="header">
+                                    <h:outputText value="Nome"/>
+                                </f:facet>
+                                <h:outputText value="#{item.nomeCliente} #{item.sobrenomeCliente}"/>
+                            </p:column>
+     
+                                                                          
+
+
+                            <p:column headerText="Operações">
+                                <p:commandButton value="Processar pedido/compra" action="iniciar_pedido?faces-redirect=true">
+                                    <f:setPropertyActionListener target="#{pedidoBean.pedido.cliente}" value="#{item}"/>
+                                </p:commandButton>
+                            </p:column>
+                        </p:dataTable>
+                    </h:form>
+                </f:view>
+        
+        
+        
+    </h:body>
+</html>

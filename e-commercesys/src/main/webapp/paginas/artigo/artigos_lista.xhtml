@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="#{linguaMBean.lingua}" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    
+
+
+        <body>
+
+            <ui:composition template="./../../WEB-INF/templates/template.xhtml">
+
+                <ui:define name="top">
+                    top
+                </ui:define>
+
+                <ui:define name="left">
+                    left
+                </ui:define>
+
+                <ui:define name="content">
+                    <h1> #{msg.saudacao}</h1>
+                    <h1> #{app['aplication.save']}</h1>
+                    <p:panel header="Lista de artigos" footer="Jakarta EE 11">
+                        <h:form>
+                            <h:messages id="msg" errorStyle="color: red" infoStyle="color: green"  />
+                            <h:dataTable id="listaartigos" value="#{artigoBean.artigosDTOs}" var="item" border="1" cellspacing = "2" cellpadding = "2">
+                                <f:facet name="header">Lista dos Artigos</f:facet>
+                                <h:column>
+                                    <f:facet name="header">N.º:</f:facet>
+                                    <h:outputText value="#{item.idArtigo}"/>
+                                </h:column>
+                                <h:column>
+                                    <f:facet name="header">Nome:</f:facet>
+                                    <h:outputText value="#{item.nomeArtigo}"/>
+                                </h:column>
+                               
+                                <h:column>
+                                    <f:facet name="header">Preço:</f:facet>
+                                    <h:outputText value="#{item.precoArtigo}">
+                                        <f:convertNumber type="currency" currencySymbol="AKZ" />/>
+                                    </h:outputText>
+                                </h:column>
+
+                                <h:column>
+                                     <f:facet name="header">Stock:</f:facet>
+                                    <h:outputText value="#{item.stockArtigo}"/>
+                                </h:column>
+
+                                <h:column >
+                                     <f:facet name="header">Família</f:facet>
+                                     <h:outputText value="#{item.familiaArtigo}"/>
+                                </h:column>
+
+
+
+                                <h:column>
+                                    <f:facet name="header">
+                                        <h:outputLabel value="Operações"/>
+                                    </f:facet>
+
+                                    <h:commandButton value="Editar" action="/paginas/artigo/editar_artigo"   styleClass="ui-priority-primary">
+                                        <f:setPropertyActionListener target="#{artigoBean.artigo}" value="#{item}"/>
+                                    </h:commandButton>
+
+
+                                    <h:outputText value="/"/>
+                                    <h:commandButton value="Eliminar"    action="#{artigoBean.delete}">
+                                        <f:setPropertyActionListener target="#{artigoBean.artigo}" value="#{item}"/>
+                                    </h:commandButton>                              
+                                    <h:outputText value="/"/>
+                                    <h:commandButton value="Ver detalhes" action="/paginas/artigo/detalhes_artigo">
+                                        <f:setPropertyActionListener target="#{artigoBean.artigo}" value="#{item}"/>
+                                    </h:commandButton>
+                                </h:column>
+                                   <f:facet name="footer">Trabalho com tabelas</f:facet>
+                            </h:dataTable>
+                        </h:form>
+
+                    </p:panel>
+
+
+
+
+                </ui:define>
+
+                <ui:define name="bottom">
+                    bottom
+                </ui:define>
+
+            </ui:composition>
+
+        </body>
+    
+</html>

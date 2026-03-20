@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Edit Product Family</title>
+        <style>
+            html {
+                background-color: #f8f9fa;
+            }
+            .container{
+                display: flex;
+                flex-direction: row;
+                justify-content:center;
+            }
+            .item{
+                background-color: #f8f9fa;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <f:view>
+            <div class="container">
+                <div class="item">
+                    <p:panel header="Edit Product Family">
+                        <h:form id="edit">
+                            <h:messages id="version" errorStyle="color: red" infoStyle="color: green"  />
+
+                            <h:inputHidden value="#{productFamilyBean.productFamily.idProductFamily}"/>
+
+                            <p:growl id="growl" sticky="true" />
+                            <h:panelGrid columns="3" cellpadding="5" style="margin: 0 auto;">
+                                <h:outputLabel value="Description:" for="description"/>
+                                <h:inputText id="description" value="#{productFamilyBean.productFamily.descriptionFroductFamily}"/>
+                                <h:message for="description" />
+
+                            </h:panelGrid>
+                            <p:commandButton value="Guardar" action="#{productFamilyBean.save}"/>
+                        </h:form>
+                    </p:panel>
+                    <h:link value="Home" outcome="/index" styleClass="ui-priority-primary"/>
+                </div>
+            </div>
+        </f:view>
+
+
+
+    </h:body>
+</html>
+
+

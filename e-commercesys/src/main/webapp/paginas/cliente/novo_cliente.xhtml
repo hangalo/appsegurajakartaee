@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Novo Cliente</title>
+        <style>
+        html {
+            background-color: #f8f9fa;
+        }
+        .container{
+            display: flex;
+            flex-direction: row;
+            justify-content:center;
+            margin-top: 20px;
+        }
+        .item{
+            background-color: #f8f9fa;
+        }
+    </style>
+
+    </h:head>
+    <h:body>
+       <f:view>
+             <h1> #{msg.saudacao}</h1>
+                    <h1> #{app['aplication.save']}</h1>
+                    <div class="container">
+                        <div class="item">
+                            <p:panel header="Novo Cliente">
+                                <h:form id="novo">
+                                    <h:panelGrid columns="2" cellpadding="0" cellspacing="2">
+                                        <h:outputText value="Nome:"/>
+                                        <h:inputText id="nome" value="" label="Nome:"/>
+                                        <h:outputText value="Sobrenome:" />
+                                        <h:inputText id="sobrenome" value="" label="Sobrenome"/>
+                                        <h:outputText value="Nascimento:"/>
+                                        <h:inputText value="" />
+                                        <h:outputText value="Endereço:" />
+
+                                        <h:panelGroup layout="block">
+                                            <h:outputText value="Rua:" />
+                                            <h:inputText id ="rua" value="" />
+                                            <h:outputText value="Bairro:" />
+                                            <h:inputText id ="bairro"  value="" />
+                                            <h:outputText value="Distrito:" />
+                                            <h:inputText id ="distrito" value="" />
+                                        </h:panelGroup>
+
+                                    </h:panelGrid>
+                                </h:form>
+                                <p:commandButton value="Guardar"/>
+                            </p:panel>
+                        </div>
+                    </div>
+                </f:view>
+    </h:body>
+</html>

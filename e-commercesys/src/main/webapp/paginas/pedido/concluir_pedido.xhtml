@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+          <h1> #{msg.saudacao}</h1>
+                    <h1> #{app['aplication.save']}</h1>
+        <p:panel header="Cliente " footer=" =====================">
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="N.º Contribuinte:"/>
+                    <h:outputText value="#{pedidoBean.pedido.cliente.idCliente}"/>
+                    <h:outputLabel value="Nome:"/>
+                    <h:outputText value="#{pedidoBean.pedido.cliente.nomeCliente}"/>
+                    <h:outputLabel value="Sobrenome:"/>
+                    <h:outputText value="#{pedidoBean.pedido.cliente.sobrenomeCliente}"/>
+                </h:panelGrid>
+            </p:panel>
+        <h:form style="margin-top: 20px">
+            <p:growl id="msg" showDetail="true"/>
+            <h:messages/>
+              <h:panelGrid columns="1" style="margin: 20px;">
+                    <h3 style="color: #00AA66">N.º de Itens no carrinho: #{carrinhoComprasBean.numeroItens()}</h3>
+                   <h:outputLabel value="Total a pagar: #{carrinhoComprasBean.somaArtigosDoPedido(item.precoArtigo * item.quantidadeArtigo)}" style="font-size: 1em; font-weight: bold">
+                <f:convertNumber minFractionDigits="2" />
+            </h:outputLabel>
+        </h:panelGrid>
+             <h:inputHidden value="#{pedidoBean.pedido.cliente}" converter="clienteConverter"/>
+            <p:panelGrid columns="2">
+                <h:panelGroup>
+                  
+
+
+                    <p:panelGrid columns="1" styleClass="companyHeaderGrid">
+                        <p:commandButton value="Actualizar quantidades"  action="#{carrinhoComprasBean.actualizarQuantidade}"
+                                         immediate="false" ajax="false" update="growl" style="font-weight: bold">
+                        </p:commandButton>
+                    </p:panelGrid>
+
+
+                    <p:dataTable var="item" value="#{carrinhoComprasBean.carrinho}" emptyMessage="Nenhum Artigo seleccionado" >
+
+
+                        <p:column>
+                            <f:facet name="header">Nome do artigo</f:facet>
+                            <h:outputText value="#{artigoBean.buscarArtico(item.idArtigo)}"/>
+                        </p:column> 
+
+                        <p:column>
+                            <f:facet name="header">Preço</f:facet>
+                            <h:outputText value="#{item.precoArtigo}">
+                                <f:convertNumber minFractionDigits="2" />
+                            </h:outputText>
+                        </p:column> 
+
+
+
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="Quantidade"/>
+                            </f:facet>
+                            <h:inputText id="quantidade"
+                                         size="4"
+                                         value="#{item.quantidadeArtigo}">
+                                <f:validateLongRange minimum="0"/>
+                                <f:valueChangeListener  type="ecommerce.listeners.QuantidadeAlterada"/>
+                            </h:inputText>
+                        </p:column> 
+
+
+
+                        <p:column>
+                            <f:facet name="header">Sub Total</f:facet>
+                            <h:outputText value="#{item.precoArtigo * item.quantidadeArtigo}">
+                                <f:convertNumber minFractionDigits="2" />
+                            </h:outputText>
+                        </p:column> 
+
+                        <p:column>
+                            <f:facet name="header">Operação</f:facet>
+                            <h:commandLink value="Eliminar" action="#{carrinhoComprasBean.eliminarArtigoCarrinho(item)}"></h:commandLink>
+                        </p:column> 
+
+
+
+                    </p:dataTable>
+                </h:panelGroup>
+
+            </p:panelGrid>
+             <p:commandButton value="Concluir/Imprimir Recibo" action="#{carrinhoComprasBean.registarCompra(carrinhoComprasBean.carrinho)}"  rendered="#{carrinhoComprasBean.carrinho.size()>0}"  update="msg" />
+
+        </h:form>
+
+      
+
+
+
+    </h:body>
+</html>

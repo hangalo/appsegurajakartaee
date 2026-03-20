@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Manage Product Families</title>
+        <style>
+            html {
+                background-color: #f8f9fa;
+            }
+            .container{
+                display: flex;
+                flex-direction: row;
+                justify-content:center;
+            }
+            .item{
+                background-color: #f8f9fa;
+            }
+        </style>
+          <h:outputStylesheet library="css" name="style.css"/>
+    </h:head>
+    <h:body>
+         <ul class="navigation">
+            <li><h:outputLink value="../index.xhtml">
+                    <h:outputText value="Home" />
+                </h:outputLink>
+            </li>
+           
+            <li><h:outputLink value="products.xhtml">
+                    <h:outputText value="Manage Products" />
+                </h:outputLink>
+            </li>
+            <li><h:outputLink value="product-families.xhtml">
+                    <h:outputText value="Manage Families" />
+                </h:outputLink>
+            </li>
+        </ul>
+
+        <f:view>
+            <div class="container">
+                <div class="item">
+                    <p:panel header="List of products" footer="Jakarta EE 10">
+                        <h:form>
+
+                            <p:dataTable id="productList" value="#{productFamilyBean.productFamilys}" var="item">
+                                <p:column headerText="id">
+                                    <h:outputText value="#{item.idProductFamily}"/>
+                                </p:column>
+                                <p:column headerText="Nome">
+                                    <h:outputText value="#{item.descriptionFroductFamily}"/>
+                                </p:column>
+
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputLabel value="Actions"/>
+                                    </f:facet>
+
+                                    <p:commandButton value="Edit" action="/pages/edit-product-family"   styleClass="ui-priority-primary">
+                                        <f:setPropertyActionListener target="#{productFamilyBean.productFamily}" value="#{item}"/>
+                                    </p:commandButton>
+
+                                    <h:outputText value="/"/>
+
+                                    <p:commandButton update="productList" value="Delete" icon="ui-icon-closethick"
+                                                     action="#{productFamilyBean.delete}"
+                                                     styleClass="ui-priority-primary">
+                                        <f:setPropertyActionListener target="#{productFamilyBean.productFamily}" value="#{item}"/>
+                                    </p:commandButton>
+
+                                </p:column>
+                            </p:dataTable>
+                        </h:form>
+                    </p:panel>
+                    <h:link value="New Product Family" outcome="/pages/add-product-family"/>
+                    <h:outputLabel value="/ /"/>
+                    <h:link value="Home" outcome="/index"/>
+                </div>
+
+            </div>
+        </f:view>
+
+    </h:body>
+</html>
+
+
